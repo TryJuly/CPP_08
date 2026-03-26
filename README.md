@@ -1,0 +1,27 @@
+#	Sequence containers 
+
+-	std::vector
+-	std::list
+-	std::deque
+-	std::array
+-	std::forward_list
+
+#	Container adaptors
+
+-	std::stack
+-	std::queue
+-	std::priority_queue
+
+#	Associative containers
+
+-	std::map
+-	std::set
+-	std::multimap
+-	std::multiset
+
+#	Unordered containers
+
+-	std::unordered_map
+-	std::unordered_set
+
+(INFO)	https://cplusplus.com/reference/stl/
