@@ -6,7 +6,7 @@
 /*   By: strieste <strieste@student.42.ch>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/26 17:20:37 by strieste          #+#    #+#             */
-/*   Updated: 2026/03/27 14:06:15 by strieste         ###   ########.fr       */
+/*   Updated: 2026/04/10 11:36:24 by strieste         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,6 +14,8 @@
 # define SPAN_HAPP
 
 # include <vector>
+# include <stdexcept>
+# include <algorithm>
 
 class Span
 {
@@ -41,7 +43,7 @@ void	Span::addRange(Iterator begin, Iterator end)
 {
 	size_t size = static_cast<size_t>(std::distance(begin, end));
 	if ((size + _container.size()) > _N)
-		throw std::out_of_range("Maximum storage capacity reached!");
+		throw std::out_of_range("Error: Maximum storage capacity reached!");
 	_container.insert(_container.end(), begin, end);
 	return ;
 }

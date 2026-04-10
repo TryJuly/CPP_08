@@ -31,12 +31,3 @@ https://cplusplus.com/reference/stl/
 https://en.cppreference.com/w/cpp/container.html
 
 https://www.geeksforgeeks.org/cpp/c-magicians-stl-algorithms/
-
-17
-1
-Try
-5
-3
-5
-737
-0

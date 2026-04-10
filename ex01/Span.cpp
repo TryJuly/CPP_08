@@ -6,14 +6,13 @@
 /*   By: strieste <strieste@student.42.ch>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/27 07:43:56 by strieste          #+#    #+#             */
-/*   Updated: 2026/03/27 11:10:08 by strieste         ###   ########.fr       */
+/*   Updated: 2026/04/10 11:36:32 by strieste         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "Span.hpp"
-#include <iostream>
 
-Span::Span(): _N(10)
+Span::Span(): _N(1)
 { return ; }
 
 Span::Span(unsigned int N): _N(N)
@@ -46,13 +45,17 @@ Span&	Span::operator=(Span const &copy)
 void	Span::addNumber(int nb)
 {
 	if (_container.size() >= _N)
-		throw std::out_of_range("Maximum storage capacity reached!");
+		throw std::out_of_range("Error: Maximum storage capacity reached!");
 	_container.push_back(nb);
 	return ;
 }
 
 int	Span::shortestSpan()
 {
+	if (_N == 0)
+		throw (std::invalid_argument("Error: No number stored."));
+	else if (_N < 2)
+		throw (std::invalid_argument("Error: Only 1 number is stored."));
 	std::sort(_container.begin(), _container.end());
 	int	min = _container.back() - _container.front();
 	int	size = _container.size();
@@ -69,6 +72,10 @@ int	Span::shortestSpan()
 
 int	Span::longestSpan()
 {
+	if (_N == 0)
+		throw (std::invalid_argument("Error: No number stored."));
+	else if (_N < 2)
+		throw (std::invalid_argument("Error: Only 1 number is stored."));
 	std::sort(_container.begin(), _container.end());
 	return (_container.back() - _container.front());
 }

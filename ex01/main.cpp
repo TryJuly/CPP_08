@@ -6,19 +6,20 @@
 /*   By: strieste <strieste@student.42.ch>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/27 09:17:57 by strieste          #+#    #+#             */
-/*   Updated: 2026/03/27 11:14:00 by strieste         ###   ########.fr       */
+/*   Updated: 2026/04/10 11:37:41 by strieste         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "Span.hpp"
 #include <iostream>
 #include <list>
+#include <cstdlib>
+#include <ctime>
 
 int main()
 {
 	
-	try
-	{
+	try {
 		std::cout << "###	Try adding more space than the maximum limit	###\n" << std::endl;
 		Span sp = Span(5);
 		sp.addNumber(6);
@@ -28,8 +29,7 @@ int main()
 		sp.addNumber(11);
 		sp.addNumber(11);
 	}
-	catch (std::exception& e)
-	{
+	catch (std::exception& e) {
 		std::cout << e.what() << std::endl;
 	}
 
@@ -79,15 +79,39 @@ int main()
 	std::cout << std::endl;
 	std::cout << "###	Try to fill over the limit with range function	###\n" << std::endl;
 
-	try
-	{
+	try {
 		limit.addRange(list.begin(), list.end());
 		std::cout << limit.shortestSpan() << std::endl;
 		std::cout << limit.longestSpan() << std::endl;
 	}
-	catch(const std::exception& e)
-	{
+	catch(const std::exception& e) {
 		std::cerr << e.what() << '\n';
 	}
+
+	std::cout << std::endl;
+	std::cout << "###	Try function 1 number stored	###\n" << std::endl;
+
+	Span	newSpan(1);
+
+	newSpan.addNumber(10);
+	try {
+		newSpan.shortestSpan();
+	}
+	catch(const std::exception& e) {
+		std::cerr << e.what() << '\n';
+	}
+
+	std::cout << std::endl;
+	std::cout << "###	Try function No number	###\n" << std::endl;
+
+	Span	newSpan1(0);
+	
+	try {
+		newSpan1.shortestSpan();
+	}
+	catch(const std::exception& e) {
+		std::cerr << e.what() << '\n';
+	}
+	
 	return 0;
 }
